@@ -1,0 +1,16 @@
+[project]
+name = "cloudpss-psa-core"
+version = "0.1.0"
+description = "Shared private PSA helpers for CloudPSS team skills"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "cloudpss>=4.5.28"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
