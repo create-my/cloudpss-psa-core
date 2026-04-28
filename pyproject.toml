@@ -1,15 +1,40 @@
 [project]
 name = "cloudpss-psa-core"
-version = "0.1.0"
-description = "Shared private PSA helpers for CloudPSS team skills"
+version = "0.2.0"
+description = "Shared private PSA runtime for CloudPSS team skills with psa import compatibility"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "cloudpss>=4.5.28"
+  "cloudpss>=4.5.28",
+  "h5py>=3.14.0",
+  "igraph>=0.11.9",
+  "kaleido>=1.0.0,<2",
+  "matplotlib>=3.10.3",
+  "minio>=7.2.16",
+  "numpy>=1.26.0",
+  "pandas>=2.3.0",
+  "plotly>=6.1.2",
+  "pydantic",
+  "python-dotenv>=1.0.1",
+  "scipy>=1.15.3"
+]
+
+[project.optional-dependencies]
+batch = [
+  "ray>=2.49.2"
+]
+mcp = [
+  "fastmcp>=2.12.4",
+  "mcp[cli]>=1.9.4",
+  "ray>=2.49.2"
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["cloudpss_psa_core*", "psa*"]
+
+[tool.setuptools.package-data]
+"psa.tool_box" = ["saSource.json"]
 
 [build-system]
 requires = ["setuptools>=61.0.0", "wheel"]
