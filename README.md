@@ -4,23 +4,21 @@ Shared private Python package for CloudPSS team skills that need reusable PSA-or
 
 ## Scope
 
-This repository now serves two purposes at the same time:
+This repository serves one primary purpose:
 
-- publish a versioned dependency that skills can install from GitHub
-- preserve legacy `psa.*` imports so existing PSA-based skill scripts do not need to be rewritten immediately
+- publish a versioned dependency that skills can install from GitHub while using the packaged `psa.*` runtime
 
 The practical compatibility contract is:
 
 - distribution name: `cloudpss-psa-core`
 - repository name: `cloudpss-psa-core`
-- import path for migrated legacy scripts: `psa.tool_box...`
+- import path for skills: `psa.tool_box...`
 
 This package is for shared logic that would otherwise be duplicated across multiple CloudPSS skills:
 
 - token loading and SDK configuration
 - model fetch/load helpers
 - job polling helpers
-- common result-table normalization
 - shared PSA toolbox runtime
 
 It is not the place for skill prompts, skill-specific report formatting, or one-off scenario constants.
@@ -58,11 +56,9 @@ src/
 ├─ psa/
 │  ├─ tool_box/
 │  └─ utils/
-└─ cloudpss_psa_core/
 ```
 
-- `psa/` is the compatibility runtime used by old PSA skill scripts
-- `cloudpss_psa_core/` is the newer small helper surface that can still be used by newly designed skills
+- `psa/` is the packaged runtime used by current CloudPSS PSA-derived skills
 
 ## Versioning
 

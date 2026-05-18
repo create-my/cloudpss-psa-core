@@ -2,7 +2,7 @@
 
 ## Goal
 
-Allow old PSA-based skill scripts to keep imports like:
+Allow PSA-derived skill scripts to keep imports like:
 
 ```python
 from psa.tool_box.PowerSystemAnalysis import PowerSystemAnalysis
@@ -27,8 +27,6 @@ These names do not need to be identical.
 - `psa.tool_box`
 - `psa.utils`
 - `psa.tool_box.saSource.json`
-- existing `cloudpss_psa_core` helper surface
-
 ## What Is Not Forced By Default
 
 - MCP runtime dependencies are not required unless users install the `mcp` extra
@@ -36,10 +34,10 @@ These names do not need to be identical.
 
 ## Migration Rule For Skills
 
-For old PSA-derived skills:
+For PSA-derived skills:
 
 1. keep import paths unchanged
 2. replace local repo dependency assumptions with `requirements.txt`
 3. pin the GitHub package to an immutable tag
 
-Only rewrite imports if there is a specific design reason to leave the compatibility layer.
+Keep the `psa.*` import path stable so contributors write skills against one shared runtime.

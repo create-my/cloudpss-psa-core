@@ -477,6 +477,7 @@ class CaseEditToolbox:
 
         job = self._get_project_job_or_raise(jobName)
         config = self._get_project_config_or_raise(configName)
+        self._last_run_job = job
 
         logger.info(f"[runProject] 获取到计算方案: {job['name']}, rid={job['rid']}")
         logger.debug(f"[runProject] Job详情: {job}")

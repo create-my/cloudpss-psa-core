@@ -134,9 +134,13 @@ class HDF5WriterActor:
         power_data: np.ndarray,
         frequency_data: np.ndarray,
         power_angle_data: np.ndarray,
+        status: List[Any] | None = None,
+        check_results: List[Any] | None = None,
     ) -> Dict[str, str]:
         flow_result = None
         emt_result = None
+        status = status if status is not None else []
+        check_results = check_results if check_results is not None else []
 
         if save_to_minio:
             minio_client = self._get_or_create_minio_client()
@@ -159,6 +163,8 @@ class HDF5WriterActor:
                 power_data,
                 frequency_data,
                 power_angle_data,
+                status,
+                check_results,
             )
 
         if save_to_local:
@@ -177,6 +183,8 @@ class HDF5WriterActor:
                 power_data,
                 frequency_data,
                 power_angle_data,
+                status,
+                check_results,
             )
 
         if flow_result is None or emt_result is None:

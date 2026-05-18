@@ -115,7 +115,10 @@ def generate_local_hdf5_path(
 
 
 def _as_array(data: Any) -> np.ndarray:
-    return np.asarray(data)
+    arr = np.asarray(data)
+    if arr.dtype.kind in {"U", "O"}:
+        return arr.astype(h5py.string_dtype(encoding="utf-8"))
+    return arr
 
 
 def _create_or_append_hdf5_dataset(group: h5py.Group, dataset_name: str, data: np.ndarray) -> None:

@@ -31,7 +31,7 @@ mcp = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["cloudpss_psa_core*", "psa*"]
+include = ["psa*"]
 
 [tool.setuptools.package-data]
 "psa.tool_box" = ["saSource.json"]

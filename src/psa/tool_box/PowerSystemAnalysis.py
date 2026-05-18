@@ -1796,6 +1796,17 @@ class PowerSystemAnalysis(S_S_SyncComp):
                 power_data = np.array([trace['y'] for trace in PAresult_values[1]['data']['traces']])
                 frequency_data = np.array([trace['y'] for trace in PAresult_values[2]['data']['traces']]) * AnalysisConstants.FREQUENCY_BASE
                 power_angle_data = np.array([trace['y'] for trace in PAresult_values[3]['data']['traces']])
+                job = getattr(self, "_last_run_job", None) or {}
+                step_time = job.get("args", {}).get("step_time", 0.01)
+                voltage_ok, min_voltage = self.check_voltage(bus_voltage_data, step_time)
+                frequency_ok, max_freq_deviation = self.check_frequency(frequency_data)
+                power_angle_ok, max_power_angle_diff = self.check_power_angle_diff(power_angle_data)
+                status = [voltage_ok, frequency_ok, power_angle_ok]
+                check_results = [
+                    min_voltage,
+                    max_freq_deviation,
+                    max_power_angle_diff,
+                ]
 
                 # 通过 Ray Actor 保存到 MinIO（不传递 minio_client，Actor 内部会创建）
                 import ray
@@ -1818,7 +1829,9 @@ class PowerSystemAnalysis(S_S_SyncComp):
                     bus_voltage_data,
                     power_data,
                     frequency_data,
-                    power_angle_data
+                    power_angle_data,
+                    status,
+                    check_results
                 ))
 
                 logger.info(f"[save_flow_emt_hdf5] Ray Actor 模式数据保存到MinIO完成")
@@ -1836,6 +1849,17 @@ class PowerSystemAnalysis(S_S_SyncComp):
                 power_data = np.array([trace['y'] for trace in PAresult_values[1]['data']['traces']])
                 frequency_data = np.array([trace['y'] for trace in PAresult_values[2]['data']['traces']]) * AnalysisConstants.FREQUENCY_BASE
                 power_angle_data = np.array([trace['y'] for trace in PAresult_values[3]['data']['traces']])
+                job = getattr(self, "_last_run_job", None) or {}
+                step_time = job.get("args", {}).get("step_time", 0.01)
+                voltage_ok, min_voltage = self.check_voltage(bus_voltage_data, step_time)
+                frequency_ok, max_freq_deviation = self.check_frequency(frequency_data)
+                power_angle_ok, max_power_angle_diff = self.check_power_angle_diff(power_angle_data)
+                status = [voltage_ok, frequency_ok, power_angle_ok]
+                check_results = [
+                    min_voltage,
+                    max_freq_deviation,
+                    max_power_angle_diff,
+                ]
 
                 if self.save_to_minio:
                     # 保存潮流结果到 MinIO
@@ -1859,7 +1883,9 @@ class PowerSystemAnalysis(S_S_SyncComp):
                         bus_voltage_data,
                         power_data,
                         frequency_data,
-                        power_angle_data
+                        power_angle_data,
+                        status,
+                        check_results
                     )
                 if self.save_to_local:
                     # 保存潮流结果到 MinIO
@@ -1879,7 +1905,9 @@ class PowerSystemAnalysis(S_S_SyncComp):
                         bus_voltage_data,
                         power_data,
                         frequency_data,
-                        power_angle_data
+                        power_angle_data,
+                        status,
+                        check_results
                     )
                 if self.save_to_local and not self.save_to_minio:
                     logger.info(f"[save_flow_emt_hdf5] 单机模式数据保存到本地完成 - flow_url={local_flow_url}, emt_url={local_emt_url}")
